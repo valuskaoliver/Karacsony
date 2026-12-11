@@ -30,4 +30,20 @@ Console.WriteLine($"Játék kategóriájú termékek száma: {jatekdb} db");
 Console.WriteLine($"Van 20 000 Ft feletti ajándék? {(vanHusz ? "Igen" : "Nem")}");
 
 
+Console.WriteLine("\n Add meg a keresett ajándék kategóriát:");
+string keresettKategoria = Console.ReadLine();
+
+bool talalat = false;
+foreach (var ajandek in ajandekok)
+{
+    if (ajandek.KategoriaEgyezik(keresettKategoria))
+    {
+        Console.WriteLine($"{ajandek}");
+        talalat = true;
+    }
+}
+if (!talalat)
+{
+    Console.WriteLine("Nem található ilyen kategória.");
+}
 
