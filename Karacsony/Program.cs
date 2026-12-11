@@ -47,3 +47,6 @@ if (!talalat)
     Console.WriteLine("Nem található ilyen kategória.");
 }
 
+List<Ajandek> bosegesKeszlet = ajandekok.Where(j => j.KeszletDb >= 60).ToList();
+File.WriteAllLines("boseges_keszlet.txt", bosegesKeszlet.Select(j => j.ToString()));
+Console.WriteLine($"\nSikeresen elmentve {bosegesKeszlet.Count} db legalább 60 darabos készletű ajándék a boseges_keszlet.txt' fájlba.");
