@@ -2,9 +2,9 @@
 
 List<Ajandek> ajandekok = new List<Ajandek>();
 
-if (File.Exists("ajandek.txt"))
+if (File.Exists("ajandekok.txt"))
 {
-    foreach (string sor in File.ReadAllLines("ajandek.txt"))
+    foreach (string sor in File.ReadAllLines("ajandekok.txt"))
     {
         if (!string.IsNullOrWhiteSpace(sor))
         {
@@ -14,3 +14,20 @@ if (File.Exists("ajandek.txt"))
         }
     }
 }
+Console.WriteLine("Raktárstatisztika \n");
+int osszAj = ajandekok.Sum(j => j.KeszletDb);
+double atlagAr = ajandekok.Average(j => j.Egysegar);
+int legolcsobb = ajandekok.Min(j => j.Egysegar);
+int legtobb = ajandekok.Max(j => j.KeszletDb);
+int jatekdb = ajandekok.Count(j => j.Kategoria == "Játék");
+bool vanHusz = ajandekok.Any(j => j.Egysegar > 20000);
+
+Console.WriteLine($"Összes ajándék a raktárban: {osszAj} db");
+Console.WriteLine($"Átlagos egységár: {atlagAr} Ft");
+Console.WriteLine($"Legolcsóbb ajándék ára: {legolcsobb} Ft");
+Console.WriteLine($"Legnagyobb készletmennyiség: {legtobb} db");
+Console.WriteLine($"Játék kategóriájú termékek száma: {jatekdb} db");
+Console.WriteLine($"Van 20 000 Ft feletti ajándék? {(vanHusz ? "Igen" : "Nem")}");
+
+
+
